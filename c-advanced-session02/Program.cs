@@ -1,4 +1,6 @@
-﻿namespace c_advanced_session02
+﻿using System.Reflection.Emit;
+
+namespace c_advanced_session02
 {
     internal class Program
     {
@@ -25,6 +27,16 @@
                 action(products[i]);
 
             }
+        }
+
+        static List<string> TransformProducts (List<Product> products , Func<Product, string> stringFactory)
+        {
+            List<string> result = new List<string>();
+            for (int i = 0; i < products.Count; i++)
+            {
+                result.Add(stringFactory(products[i]));
+            }
+            return result;
         }
         static void Main(string[] args)
         {
@@ -80,8 +92,26 @@
             Console.WriteLine();
             Console.WriteLine("--- Detailed Report ---");
             PrintReport(catalog, p => Console.WriteLine($"[{p.Category}] {p.Name} | Price: ${p.Price} | Stock: {p.Stock}"));
+            Console.WriteLine();
             #endregion
 
+            #region Task3.2 => Transform Products
+            List<string> summaryList = TransformProducts(catalog, p => $"{p.Name} (${p.Price})");
+            Console.WriteLine("--- Summary List ---");
+            foreach(string s in summaryList)
+            {
+                Console.WriteLine(s);
+            }
+
+            List<string> priceLabels = TransformProducts(catalog, p => $"{p.Name}: {(p.Price > 100 ? "Expensive!" : "Affordable")}");
+            Console.WriteLine();
+            Console.WriteLine("--- Price Labels ---");
+            foreach (string label in priceLabels)
+            {
+                Console.WriteLine(label);
+            }
+
+            #endregion
 
 
         }
