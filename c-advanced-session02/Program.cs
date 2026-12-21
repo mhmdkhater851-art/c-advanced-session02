@@ -2,6 +2,21 @@
 {
     internal class Program
     {
+
+        static List<Product> SearchProducts(List<Product> products, Func<Product, bool> condition)
+        {
+            List<Product> result = new List<Product>();
+
+            for (int i = 0; i < products.Count; i++)
+            {
+                if (condition(products[i]))
+                {
+                    result.Add(products[i]);
+                }
+               
+            }
+            return result;
+        }
         static void Main(string[] args)
         {
             List<Product> catalog = new()
@@ -18,6 +33,37 @@
                 new Product { Id=10, Name="Jacket", Category="Clothing", Price=120, Stock=15}
 
             };
+            List<Product> electronics = SearchProducts(catalog, p => p.Category == "Electronics");
+            Console.WriteLine("--- Electronics ---");
+            foreach (Product p in electronics)
+            {
+                Console.WriteLine($"{p.Name} - ${p.Price} (Stock : {p.Stock})");
+            }
+            Console.WriteLine();
+            List<Product> cheap = SearchProducts(catalog, p => p.Price < 50);
+            Console.WriteLine("--- Under $50 ---");
+            foreach (Product p in cheap)
+            {
+                Console.WriteLine($"{p.Name} - ${p.Price} (Stock : {p.Stock})");
+            }
+            Console.WriteLine();
+            List<Product> inStock = SearchProducts(catalog, p => p.Stock > 0);
+            Console.WriteLine("--- In Stock ---");
+            foreach (Product p in inStock)
+            {
+                Console.WriteLine($"{p.Name} - ${p.Price} (Stock : {p.Stock})");
+            }
+            Console.WriteLine();
+            List<Product> clothingUnder100 = SearchProducts(catalog, p => p.Category == "Clothing" && p.Price < 100);
+            Console.WriteLine("--- Clothing Under 100 ---");
+            foreach (Product p in clothingUnder100)
+            {
+                Console.WriteLine($"{p.Name} - ${p.Price} (Stock : {p.Stock})");
+            }
+
+
+
+
 
         }
     }
