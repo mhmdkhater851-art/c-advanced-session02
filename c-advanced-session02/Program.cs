@@ -17,8 +17,18 @@
             }
             return result;
         }
+
+        static void PrintReport(List<Product> products , Action<Product> action)
+        {
+            for (int i = 0; i < products.Count; i++)
+            {
+                action(products[i]);
+
+            }
+        }
         static void Main(string[] args)
         {
+            #region Task01
             List<Product> catalog = new()
             {
                 new Product { Id=1, Name="Laptop", Category="Electronics", Price=1200, Stock=10},
@@ -60,8 +70,17 @@
             {
                 Console.WriteLine($"{p.Name} - ${p.Price} (Stock : {p.Stock})");
             }
+            Console.WriteLine();
+            #endregion
 
+            #region Task3.1 => Print Reports
 
+            Console.WriteLine("--- Short Report ---");
+            PrintReport(catalog, p => Console.WriteLine($"{p.Name} - ${p.Price}"));
+            Console.WriteLine();
+            Console.WriteLine("--- Detailed Report ---");
+            PrintReport(catalog, p => Console.WriteLine($"[{p.Category}] {p.Name} | Price: ${p.Price} | Stock: {p.Stock}"));
+            #endregion
 
 
 
