@@ -1,4 +1,5 @@
 ﻿using System.Reflection.Emit;
+using System.Threading.Channels;
 
 namespace c_advanced_session02
 {
@@ -37,6 +38,21 @@ namespace c_advanced_session02
                 result.Add(stringFactory(products[i]));
             }
             return result;
+        }
+
+        static List<Product> FilterProducts (List<Product> products , Predicate<Product> predicate)
+        {
+            List<Product> result = new List<Product>();
+            for (int i = 0; i < products.Count; i++)
+            {
+                if (predicate(products[i]))
+                {
+                    result.Add(products[i]);
+                }
+
+            }
+            return result;
+
         }
         static void Main(string[] args)
         {
@@ -110,8 +126,20 @@ namespace c_advanced_session02
             {
                 Console.WriteLine(label);
             }
+            Console.WriteLine();
+            #endregion
+
+            #region Task3.3 => Filter Products
+            
+            List<Product> lowStock = FilterProducts(catalog, p => p.Stock < 20);
+            Console.WriteLine("--- Low - Stock Alert ---");
+            foreach (Product p in lowStock)
+            {
+                Console.WriteLine($"[LOW STOCK] {p.Name}: only {p.Stock} left!");
+            }
 
             #endregion
+
 
 
         }
